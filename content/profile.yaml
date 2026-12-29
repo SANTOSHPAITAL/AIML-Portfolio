@@ -1,0 +1,14 @@
+# Profile metadata — replace every [INSERT: ...] and confirm every [VERIFY: ...] before launch.
+name: "Santosh Kumar Paital"
+role: "AI/ML and software engineer, research and applied AI"
+headline: "I take AI from research question to running software."
+subheadline: "Published work in computer vision and health, and a deployed multi-agent research platform." # [VERIFY]
+domain: "[INSERT: your domain]"
+availability: "[INSERT: target role, location preference, start date]"
+
+links:
+  resume: "/resume.pdf"
+  email: "[INSERT: email address]"
+  github: "https://github.com/SANTOSHPAITAL"
+  linkedin: "https://www.linkedin.com/in/santosh-kumar-paital-21dataanalyst" # [VERIFY: slug positioning]
+  scholar: "[INSERT: Google Scholar URL or remove]"

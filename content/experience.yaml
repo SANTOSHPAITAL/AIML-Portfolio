@@ -1,0 +1,44 @@
+# Experience, education, and certifications — replace every [INSERT: ...] and confirm every [VERIFY: ...] before launch.
+experience:
+  - role: "AI Intern" # [VERIFY: title]
+    company: "Infosys"
+    start: "July 2025"
+    end: "[INSERT: end date or Present]" # [VERIFY]
+    bullets:
+      - "[INSERT: outcome] by [INSERT: action] using [INSERT: tools]"
+      - "[INSERT: scope or constraint you handled]"
+      - "[INSERT: result you are permitted to share publicly]"
+  - role: "ML Research Intern"
+    company: "Varcons Technologies"
+    start: "August 2023"
+    end: "September 2023"
+    bullets:
+      - "[INSERT: 2-3 bullets]"
+
+education:
+  - degree: "B.Tech, Computer Science and Engineering"
+    institution: "Visvesvaraya Technological University"
+    year: "2024"
+    score: "CGPA 8.8/10"
+    highlights:
+      - "[INSERT: relevant final-year work]"
+
+certifications:
+  - title: "Microsoft Certified: SQL AI Developer Associate"
+    earned: "November 2026"
+    expires: "November 2027"
+    verificationUrl: "[INSERT: verification link]"
+  - title: "[INSERT: AWS exact title]"
+    earned: "[INSERT: date]"
+    verificationUrl: "[INSERT: verification link]"
+  - title: "[INSERT: Generative AI exact title]"
+    issuer: "[INSERT: issuer]"
+    earned: "[INSERT: date]"
+    verificationUrl: "[INSERT: verification link]"
+  - title: "[INSERT: IBM Data Analytics exact title]"
+    earned: "[INSERT: date]"
+    verificationUrl: "[INSERT: verification link]"
+  - title: "[INSERT: Testing AI-Based Systems exact title]"
+    issuer: "[INSERT: issuer]"
+    earned: "[INSERT: date]"
+    verificationUrl: "[INSERT: verification link]"
