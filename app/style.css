@@ -139,7 +139,7 @@ main.content:before {
   position: absolute;
   left: -35vw;
   top: 13%;
-  background: url(/wheel.svg) center/contain no-repeat;
+  background: url("../public/wheel.svg") center/contain no-repeat;
   opacity: 0.055;
   pointer-events: none;
 }
@@ -733,7 +733,7 @@ footer:before {
   display: block;
   height: 17px;
   opacity: 0.25;
-  background: url(/weave.svg) center/auto 100% repeat-x;
+  background: url("../public/weave.svg") center/auto 100% repeat-x;
 }
 #projects:before {
   margin-bottom: 64px;
