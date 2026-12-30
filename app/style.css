@@ -750,6 +750,15 @@ footer:before {
   box-shadow: 0 12px 40px #6e38151f;
   transform: rotate(3deg);
 }
+.portraitFrame {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.portrait .photo {
+  transform-origin: top center;
+  transform: scale(1.68);
+}
 .portrait img {
   background: #ffe7c8 url("../public/wheel.svg") center/120% no-repeat;
   background-blend-mode: screen;

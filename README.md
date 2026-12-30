@@ -33,6 +33,10 @@ Open [localhost:3000](http://localhost:3000/) or the URL printed by Next.js. If 
 
 Use **Ctrl K**, **Cmd K** or the compass to find sections, change the theme, choose introductory translations, turn on AI transparency or play optional ambience. Narration uses browser speech synthesis. Under **English narration**, choose **India** (default), **US** or **UK** for the welcome, profile and SRD. Your browser remembers a voice for each accent. Available voices vary by device. Online voices may send spoken text to the browser?s speech service.
 
+### Contact
+
+[Send an inquiry](https://santoshpaital.github.io/AIML-Portfolio/#contact) about a role, collaboration, research or another question. Enter your details and select **Prepare email**. The neural animation indicates that the draft is ready. Open your email app to review and send, or copy the draft into webmail. This form does not save submissions on a server.
+
 ### Ask SRD
 
 **SRD** stands for **Source to Reach the Destination**. Select **Ask SRD** and try this sequence.

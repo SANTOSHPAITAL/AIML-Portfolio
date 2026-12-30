@@ -783,3 +783,162 @@ section[id] {
     font-size: 45px;
   }
 }
+.reach {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(28px, 6vw, 92px);
+  margin-bottom: 42px;
+}
+.reach > * {
+  min-width: 0;
+}
+.reach .actions {
+  align-items: flex-start;
+  flex-direction: column;
+}
+.reach .actions a[href^="mailto"] {
+  color: var(--brand);
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.inquiry {
+  padding: clamp(18px, 3vw, 38px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 20px 55px #5c2f1510;
+  display: grid;
+  gap: 18px;
+  color: var(--ink);
+}
+.inquiryHead,
+.draftActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.inquiryHead h3 {
+  margin: 0;
+  font: 700 25px var(--heading);
+}
+.signal {
+  display: block;
+  width: clamp(94px, 12vw, 160px);
+  color: var(--brand);
+}
+.signal path {
+  stroke: currentColor;
+  fill: none;
+  opacity: 0.28;
+}
+.signal circle {
+  fill: currentColor;
+}
+.pulse .signal path {
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  animation: transmit 0.54s ease-out both;
+}
+.pulse .signal circle {
+  animation: ignite 0.55s both;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes transmit {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.8;
+  }
+}
+@keyframes ignite {
+  50% {
+    transform: scale(1.85);
+    fill: #ee971b;
+    filter: drop-shadow(0 0 3px #ee971b);
+  }
+}
+.who {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.inquiry label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+}
+.inquiry :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font:
+    400 16px "Manrope Variable",
+    sans-serif;
+}
+.inquiry textarea {
+  resize: vertical;
+  min-height: 106px;
+}
+.inquiry :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.inquiry p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+.inquiry button,
+.inquiry a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+}
+.draftActions {
+  justify-content: flex-start;
+  gap: 18px;
+}
+.draftActions button {
+  padding: 10px 0;
+  color: var(--brand);
+}
+@media (max-width: 880px) {
+  .reach {
+    grid-template-columns: 1fr;
+  }
+  .reach .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (max-width: 560px) {
+  .who {
+    grid-template-columns: 1fr;
+  }
+  .inquiryHead h3 {
+    font-size: 21px;
+  }
+  .reach .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse .signal * {
+    animation: none;
+  }
+}

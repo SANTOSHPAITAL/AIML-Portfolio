@@ -3,6 +3,7 @@ import { Voice, Local } from "../components/Experience";
 import { intro, email, github } from "../lib/projects";
 import Welcome from "../components/Welcome";
 import Tools, { toolkit } from "../components/Tools";
+import Inquiry from "../components/Inquiry";
 import Social, { linkedin } from "../components/Social";
 import { ArrowUpRight, ArrowDown, ArrowRight, UserRound } from "lucide-react";
 import Gallery from "../components/Gallery";
@@ -138,14 +139,23 @@ export default function Home() {
       </section>
       <footer id="contact">
         <div className="wrap content">
-          <div className="eyebrow">03 / Contact</div>
-          <h2>Let’s talk.</h2>
-          <div className="actions">
-            <a className="primary" href={linkedin}>
-              Connect on LinkedIn <ArrowUpRight />
-            </a>
-            <a href={"mailto:" + email}>{email}</a>
-            <Social />
+          <div className="reach">
+            <div>
+              <div className="eyebrow">03 / Contact</div>
+              <h2>Let’s talk.</h2>
+              <p>
+                Have a role in mind, a research question or an idea for a
+                project? Tell me what you’re working on and how I can help.
+              </p>
+              <div className="actions">
+                <a className="secondary" href={linkedin}>
+                  Connect on LinkedIn <ArrowUpRight />
+                </a>
+                <a href={"mailto:" + email}>{email}</a>
+                <Social />
+              </div>
+            </div>
+            <Inquiry />
           </div>
           <Tools label="Built with" items={["nextjs", "react", "typescript"]} />
         </div>

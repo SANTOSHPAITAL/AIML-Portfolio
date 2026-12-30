@@ -28,6 +28,7 @@ In a second terminal at the repository root, run each command separately.
 ```powershell
 npm.cmd test
 node tests/narration.cjs
+node tests/contact.cjs
 ```
 
 - [check.cjs](../tests/check.cjs) uses Playwright Core with Microsoft Edge at 1440 × 900 and 390 × 844. Review the route status lines, interaction failures and captures under `test-results/`. A successful run exits with code zero.
