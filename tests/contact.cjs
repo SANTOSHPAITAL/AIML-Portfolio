@@ -66,6 +66,7 @@ const assert = require("node:assert/strict");
       if (direct) {
         await form.getByText(/couldn’t confirm/).waitFor();
         assert.equal(calls, 1);
+        assert.equal(await form.locator(".receipt").count(), 0);
         assert.equal(
           await form.locator("textarea").inputValue(),
           "Research & ML? #1",
@@ -88,10 +89,13 @@ const assert = require("node:assert/strict");
         await form.locator("button[type=submit]").click();
         await form.getByText(/accepted for delivery/).waitFor();
         assert.equal(calls, 2);
+        await form.getByText("Thank you, Test!").waitFor();
+        assert.match(await form.locator("blockquote").innerText(), /listening/);
+        await p.waitForTimeout(720);
       }
       assert.equal(
         await form
-          .locator(".pulse path")
+          .locator(".network .spark")
           .first()
           .evaluate((el) => getComputedStyle(el).animationName),
         width === 390 ? "none" : "transmit",

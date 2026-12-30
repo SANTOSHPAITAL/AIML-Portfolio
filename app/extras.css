@@ -879,9 +879,39 @@ body::before,
 }
 .inquiry .receipt {
   display: grid;
-  justify-items: start;
-  gap: 20px;
+  justify-items: center;
+  text-align: center;
+  gap: 15px;
+  min-width: 0;
+}
+.receipt h3 {
+  margin: 0;
+  font: 700 clamp(26px, 3vw, 38px) var(--heading);
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.inquiry .receipt p {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 16px;
+}
+.receipt blockquote {
+  font:
+    italic clamp(19px, 1.65vw, 24px)/1.45 Georgia,
+    serif;
+  max-width: 31ch;
+  margin: 8px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.signoff {
   color: var(--brand);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.inquiry .receipt button.secondary {
+  text-decoration: none;
 }
 .inquiryHead,
 .draftActions {
@@ -895,44 +925,133 @@ body::before,
   margin: 0;
   font: 700 25px var(--heading);
 }
-.signal {
-  display: block;
-  width: clamp(94px, 12vw, 160px);
+.network {
+  width: 44%;
   color: var(--brand);
 }
-.signal path {
-  stroke: currentColor;
+.signal {
+  width: 100%;
+  display: block;
   fill: none;
-  opacity: 0.28;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.signal circle {
-  fill: currentColor;
+.strand {
+  stroke-width: 1.7;
+  opacity: 0.32;
 }
-.pulse .signal path {
+.spark {
+  stroke: #f49329;
+  stroke-width: 3.7;
+  stroke-dasharray: 0.09 1;
+  stroke-dashoffset: 0.1;
+}
+.synapse {
+  fill: var(--surface);
+  stroke-width: 2.4;
+}
+.orbit {
+  stroke-dasharray: 1 7;
   stroke-width: 2;
-  stroke-dasharray: 1;
-  animation: transmit 0.54s ease-out both;
+  opacity: 0.65;
 }
-.pulse .signal circle {
-  animation: ignite 0.55s both;
-  transform-origin: center;
-  transform-box: fill-box;
+.echo {
+  opacity: 0.42;
+  stroke-width: 1.5;
+}
+.core {
+  stroke: none;
+  fill: #ae3919;
+  filter: drop-shadow(0 3px 7px #cb5a2844);
+}
+.tick,
+.envelope {
+  stroke: white;
+  stroke-width: 3.5;
+}
+.tick {
+  stroke-width: 5;
+  stroke-dasharray: 1;
+}
+.inquiryHead[data-phase="sent"] {
+  justify-content: center;
+}
+[data-phase="sent"] .network {
+  width: min(96%, 390px);
+  background: radial-gradient(ellipse, #ef9f3224, transparent 68%);
+}
+[data-phase="sent"] .core {
+  fill: #23705c;
+}
+@media (max-width: 520px) {
+  .inquiryHead .network {
+    width: 39%;
+  }
+  .inquiryHead[data-phase="sent"] .network {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inquiry:focus-within [data-phase="idle"] .spark,
+  [data-phase="compose"] .spark {
+    animation: transmit 1.5s ease-in-out 2;
+  }
+  [data-phase="sending"] .spark {
+    animation: transmit 0.85s ease-in-out infinite;
+  }
+  [data-phase="sent"] .spark {
+    animation: transmit 0.85s ease-out 2 reverse;
+  }
+  [data-phase="sending"] .orbit,
+  [data-phase="sent"] .orbit {
+    transform-origin: 180px 62px;
+    animation: neuralTurn 4s linear;
+  }
+  [data-phase="sending"] .orbit {
+    animation-iteration-count: infinite;
+  }
+  [data-phase="sent"] .echo,
+  [data-phase="sending"] .echo {
+    transform-origin: 180px 62px;
+    animation: neuralEcho 1.1s ease-out 2;
+  }
+  [data-phase="sent"] .tick {
+    animation: drawTick 0.45s ease-out both;
+  }
+  .receipt {
+    animation: rise 0.48s ease-out both;
+  }
 }
 @keyframes transmit {
   from {
+    stroke-dashoffset: 0.1;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes drawTick {
+  from {
     stroke-dashoffset: 1;
-    opacity: 0.2;
   }
   to {
     stroke-dashoffset: 0;
-    opacity: 0.8;
   }
 }
-@keyframes ignite {
-  50% {
-    transform: scale(1.85);
-    fill: #ee971b;
-    filter: drop-shadow(0 0 3px #ee971b);
+@keyframes neuralTurn {
+  to {
+    transform: rotate(180deg);
+  }
+}
+@keyframes neuralEcho {
+  from {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
   }
 }
 .who {
@@ -999,10 +1118,5 @@ body::before,
   }
   .inquiryHead h3 {
     font-size: 21px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pulse .signal * {
-    animation: none;
   }
 }

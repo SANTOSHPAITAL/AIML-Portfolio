@@ -1,32 +1,65 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Send, Copy, CheckCircle2 } from "lucide-react";
+import { Send, Copy } from "lucide-react";
 import { email } from "../lib/projects";
 
-const layers = [[24, 54], [10, 39, 68], [16, 62], [39]];
-function Signal() {
+// Mirror a fan of curved synapses around the message icon.
+const branches = [
+  "M26 15 C92 15 83 62 153 62",
+  "M8 53 C79 53 103 20 153 62",
+  "M39 88 C85 88 108 62 153 62",
+  "M68 113 C103 113 99 62 153 62",
+  "M95 12 C123 12 122 62 153 62",
+];
+function Signal({ sent }: { sent: boolean }) {
   return (
-    <svg className="signal" viewBox="0 0 232 78" aria-hidden="true">
-      {layers.map((ys, i) =>
-        ys.map((y) => (
-          <g key={i + "-" + y}>
-            {layers[i + 1]?.map((next) => (
+    <svg className="signal" viewBox="0 0 360 124" aria-hidden="true">
+      {[false, true].map((mirror) => (
+        <g
+          key={String(mirror)}
+          transform={mirror ? "translate(360 0) scale(-1 1)" : undefined}
+        >
+          {branches.map((d, i) => (
+            <g key={d}>
+              <path d={d} className="strand" />
               <path
-                key={next}
-                d={"M" + (11 + i * 70) + " " + y + " l70 " + (next - y)}
+                d={d}
                 pathLength="1"
-                style={{ animationDelay: i * 240 + "ms" }}
+                className="spark"
+                style={{ animationDelay: (i % 3) * 0.15 + "s" }}
               />
-            ))}
+            </g>
+          ))}
+          {[
+            [26, 15],
+            [8, 53],
+            [39, 88],
+            [68, 113],
+            [95, 12],
+            [86, 38],
+            [107, 72],
+          ].map(([cx, cy], i) => (
             <circle
-              cx={11 + i * 70}
-              cy={y}
-              r={i === 3 ? 8 : 4}
-              style={{ animationDelay: i * 240 + "ms" }}
+              key={cx}
+              cx={cx}
+              cy={cy}
+              r={i % 2 ? 3 : 4.5}
+              className="synapse"
             />
-          </g>
-        )),
+          ))}
+        </g>
+      ))}
+      <circle className="echo" cx="180" cy="62" r="38" />
+      <circle className="orbit" cx="180" cy="62" r="48" />
+      <circle className="core" cx="180" cy="62" r="28" />
+      {sent ? (
+        <path className="tick" pathLength="1" d="M167 62 l9 9 17 -19" />
+      ) : (
+        <path
+          className="envelope"
+          d="M166 52 h28 v20 h-28 Z M166 53 l14 11 14 -11"
+        />
       )}
     </svg>
   );
@@ -63,6 +96,7 @@ export default function Inquiry() {
     "idle" | "sending" | "error" | "sent" | "compose"
   >("idle");
   const [notice, setNotice] = useState("");
+  const [firstName, setFirstName] = useState("");
   const busy = state === "sending";
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -105,6 +139,7 @@ export default function Inquiry() {
         /activat|confirm your email/i.test(result.message || "")
       )
         throw Error();
+      setFirstName(data.name.split(/\s+/)[0]);
       form.reset();
       setState("sent");
     } catch {
@@ -140,21 +175,26 @@ export default function Inquiry() {
         setNotice("");
       }}
     >
-      <div className="inquiryHead">
-        <h3>{state === "sent" ? "Thank you!" : "Your message"}</h3>
-        <div
-          key={state}
-          className={
-            busy || state === "sent" || state === "compose" ? "pulse" : ""
-          }
-        >
-          <Signal />
+      <div className="inquiryHead" data-phase={state}>
+        {state !== "sent" && <h3>Your message</h3>}
+        <div key={state} className="network">
+          <Signal sent={state === "sent"} />
         </div>
       </div>
       {state === "sent" ? (
         <div className="receipt" role="status">
-          <CheckCircle2 size={40} />
-          <p>Your message was accepted for delivery to Santosh.</p>
+          <h3>
+            Thank you, <em>{firstName}!</em>
+          </h3>
+          <p>
+            Your message was accepted for delivery. I appreciate you taking the
+            time to write to me.
+          </p>
+          <blockquote>
+            “A good model starts with a question. A great one starts with
+            listening.”
+          </blockquote>
+          <span className="signoff">— Santosh</span>
           <button
             type="button"
             className="secondary"
