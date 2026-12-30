@@ -31,7 +31,7 @@ node tests/narration.cjs
 ```
 
 - [check.cjs](../tests/check.cjs) uses Playwright Core with Microsoft Edge at 1440 × 900 and 390 × 844. Review the route status lines, interaction failures and captures under `test-results/`. A successful run exits with code zero.
-- [narration.cjs](../tests/narration.cjs) exercises Indian English voices on Windows. It checks sentence progression, cancellation between phrases, voice persistence and SRD pronunciation handling. Listen manually for pacing and clarity.
+- [narration.cjs](../tests/narration.cjs) checks Indian, US and UK English selections on Windows. It verifies the requested locale when a regional voice is absent. It checks sentence progression, cancellation between phrases, voice persistence and SRD pronunciation handling. Listen manually for pacing and clarity.
 - The `*.spec.ts` placeholders do not run under `npm test`. See [package.json](../package.json) for the actual scripts.
 
 If the browser cannot connect, check `http://127.0.0.1:3100/` and confirm the preview is running. If Edge cannot launch, check the installed Edge channel. If speech fails, check whether Edge lists Ravi and Heera and can play speech in the current desktop session. Record unavailable voice coverage explicitly.

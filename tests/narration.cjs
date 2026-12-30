@@ -8,8 +8,10 @@ const assert = require("node:assert/strict");
     await page.addInitScript(() => {
       const synth = window.speechSynthesis;
       window.events = [];
+      window.requests = [];
       const speak = synth.speak.bind(synth);
       synth.speak = (u) => {
+        window.requests.push({ lang: u.lang, voice: u.voice?.name });
         u.addEventListener("start", () =>
           events.push({
             voice: u.voice?.name,
@@ -24,7 +26,7 @@ const assert = require("node:assert/strict");
         speak(u);
       };
     });
-    const url = "http://127.0.0.1:3100";
+    const url = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3100";
     await page.goto(url, { waitUntil: "networkidle" });
     await page.getByLabel("Explore and settings").click();
     const selected = page.getByRole("button", { name: "Microsoft Ravi" });
@@ -59,6 +61,41 @@ const assert = require("node:assert/strict");
     assert.match(await page.evaluate(() => events.at(-1).voice), /Heera/);
     await page.locator(".response .voice").click();
     console.log("SRD used selected voice and spoke initials");
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [region, lang] of [
+      ["US", "en-US"],
+      ["UK", "en-GB"],
+      ["India", "en-IN"],
+    ]) {
+      await page.goto(url, { waitUntil: "networkidle" });
+      await page.getByLabel("Explore and settings").click();
+      const group = page.getByRole("group", { name: "English accent" });
+      await group.getByRole("button", { name: region, exact: true }).click();
+      const available = await page.evaluate(
+        (code) =>
+          speechSynthesis
+            .getVoices()
+            .filter(
+              (v) =>
+                v.lang.replace("_", "-").toLowerCase() === code.toLowerCase(),
+            )
+            .map((v) => v.name),
+        lang,
+      );
+      if (!available.length) await page.getByText(/default accent/).waitFor();
+      await page.keyboard.press("Escape");
+      await page.goto(url + "/introduction/", { waitUntil: "networkidle" });
+      await page.locator(".voice").first().click();
+      await page.waitForFunction(() => window.requests.length);
+      const request = await page.evaluate(() => window.requests[0]);
+      assert.equal(request.lang, lang);
+      if (available.length) {
+        assert.ok(available.includes(request.voice));
+        await page.waitForFunction(() => events.length);
+        if (region === "India") assert.match(request.voice, /Heera/);
+      } else assert.equal(request.voice, undefined);
+      console.log(lang, request.voice || "browser fallback requested");
+    }
   } finally {
     await browser.close();
   }

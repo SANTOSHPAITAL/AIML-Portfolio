@@ -56,7 +56,7 @@ flowchart TD
 | --- | --- |
 | Chat history | `sessionStorage` key `srd:turns:v1` holds up to 12 exchanges in the tab. **New chat** clears history. |
 | Language, theme and transparency | `localStorage` retains preferences for this origin. Introductory translations cover selected interface text. |
-| Voice preference | `localStorage` key `portfolio.indianEnglish` remembers the choice. Available voices depend on the browser and operating system. |
+| Voice preference | `localStorage` stores the accent in `portfolio.englishAccent` and remembers voices in `portfolio.indianEnglish`, `portfolio.voice.en-US` and `portfolio.voice.en-GB`. Available voices depend on the browser and operating system. |
 
 ## AI Lab and Studio
 

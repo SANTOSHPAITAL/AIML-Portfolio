@@ -2,54 +2,105 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, Square } from "lucide-react";
 
-const preference = "portfolio.indianEnglish";
-function voices() {
-  return (window.speechSynthesis?.getVoices() || []).filter(
-    (v) => v.localService && /^en[-_]IN$/i.test(v.lang),
+const accents = {
+  "en-IN": "India",
+  "en-US": "US",
+  "en-GB": "UK",
+};
+type Accent = keyof typeof accents;
+const accentKey = "portfolio.englishAccent";
+function accent(): Accent {
+  const value = localStorage.getItem(accentKey);
+  return value === "en-US" || value === "en-GB" ? value : "en-IN";
+}
+function voiceKey(lang: Accent) {
+  return lang === "en-IN"
+    ? "portfolio.indianEnglish"
+    : "portfolio.voice." + lang;
+}
+function matches(list: SpeechSynthesisVoice[], lang: Accent) {
+  return list.filter(
+    (v) => v.lang.replace("_", "-").toLowerCase() === lang.toLowerCase(),
   );
 }
-function preferred(list: SpeechSynthesisVoice[]) {
+function preferred(list: SpeechSynthesisVoice[], lang: Accent) {
+  const name = localStorage.getItem(voiceKey(lang));
   return (
-    list.find((v) => v.name === localStorage.getItem(preference)) ||
-    list.find((v) => /\bRavi\b/i.test(v.name)) ||
+    list.find((v) => v.name === name) ||
+    list.find((v) => v.localService && /\bRavi\b/i.test(v.name)) ||
+    list.find((v) => v.localService) ||
     list[0]
   );
 }
+
 // Speech synthesis is shared across every button, including between sentences.
 let stopActive: (() => void) | undefined;
 export function SpeechSettings() {
   const [list, setList] = useState<SpeechSynthesisVoice[]>([]);
+  const [lang, setLang] = useState<Accent>("en-IN");
   const [selected, choose] = useState("");
   useEffect(() => {
     const refresh = () => {
-      const available = voices();
+      const available = window.speechSynthesis?.getVoices() || [];
+      const region = accent();
+      setLang(region);
       setList(available);
-      choose(preferred(available)?.name || "");
+      choose(preferred(matches(available, region), region)?.name || "");
     };
     refresh();
     window.speechSynthesis?.addEventListener("voiceschanged", refresh);
     return () =>
       window.speechSynthesis?.removeEventListener("voiceschanged", refresh);
   }, []);
-  if (!list.length) return null;
+  const options = matches(list, lang);
   return (
     <>
-      <small>Indian English voice</small>
-      <div className="chips" role="group" aria-label="Indian English voice">
-        {list.map((v) => (
+      <small>English narration</small>
+      <div className="chips" role="group" aria-label="English accent">
+        {(Object.keys(accents) as Accent[]).map((code) => (
           <button
-            key={v.voiceURI}
-            aria-pressed={selected === v.name}
+            key={code}
+            type="button"
+            aria-pressed={lang === code}
             onClick={() => {
               stopActive?.();
-              localStorage.setItem(preference, v.name);
-              choose(v.name);
+              localStorage.setItem(accentKey, code);
+              setLang(code);
+              choose(preferred(matches(list, code), code)?.name || "");
             }}
           >
-            {v.name.split(" - ")[0]}
+            {accents[code]}
           </button>
         ))}
       </div>
+      {options.length ? (
+        <div
+          className="chips"
+          role="group"
+          aria-label={accents[lang] + " English voices"}
+        >
+          {options.map((v) => (
+            <button
+              type="button"
+              key={v.voiceURI}
+              aria-pressed={selected === v.name}
+              onClick={() => {
+                stopActive?.();
+                localStorage.setItem(voiceKey(lang), v.name);
+                choose(v.name);
+              }}
+            >
+              {v.name.split(" - ")[0]}
+              {!v.localService && " (online)"}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <p role="status">
+          No English ({accents[lang]}) voice listed. Your browser may use its
+          default accent. Install a matching speech voice for this accent.
+        </p>
+      )}
     </>
   );
 }
@@ -111,7 +162,8 @@ export function Voice({ text }: { text: string }) {
       started = true;
       window.clearTimeout(timer);
       synth.removeEventListener("voiceschanged", begin);
-      const voice = preferred(voices());
+      const lang = accent();
+      const voice = preferred(matches(synth.getVoices(), lang), lang);
       function speak(index: number) {
         if (!active) return;
         const line = lines[index];
@@ -126,7 +178,7 @@ export function Voice({ text }: { text: string }) {
           );
         const phrase = new SpeechSynthesisUtterance(spokenWords(line));
         current = phrase;
-        phrase.lang = "en-IN";
+        phrase.lang = lang;
         if (voice) phrase.voice = voice;
         phrase.rate = emphasis
           ? 0.91
@@ -176,7 +228,7 @@ export function Voice({ text }: { text: string }) {
     <button
       type="button"
       className="voice"
-      title="Listen in Indian English"
+      title="Choose an English accent in Explore and settings"
       onClick={play}
     >
       {state === "Stop" ? <Square size={16} /> : <Volume2 size={18} />}

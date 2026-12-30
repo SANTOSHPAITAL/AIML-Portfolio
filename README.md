@@ -31,7 +31,7 @@ Open [localhost:3000](http://localhost:3000/) or the URL printed by Next.js. If 
 | Experiment with models | `/lab/` | Select a word, inspect its attention weights and try the six other experiments. |
 | Read design notes | `/notebook/` | Explore five short articles on research, evaluation and agent permissions. |
 
-Use **Ctrl K**, **Cmd K** or the compass to find sections, change the theme, choose introductory translations, turn on AI transparency or play optional ambience. Narration uses browser speech synthesis. Indian English voice choices depend on the device.
+Use **Ctrl K**, **Cmd K** or the compass to find sections, change the theme, choose introductory translations, turn on AI transparency or play optional ambience. Narration uses browser speech synthesis. Under **English narration**, choose **India** (default), **US** or **UK** for the welcome, profile and SRD. Your browser remembers a voice for each accent. Available voices vary by device. Online voices may send spoken text to the browser?s speech service.
 
 ### Ask SRD
 
