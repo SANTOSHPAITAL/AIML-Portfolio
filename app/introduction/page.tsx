@@ -1,3 +1,4 @@
+import { sitePath } from "../../lib/sitePath";
 import Portrait from "../../components/Portrait";
 import Tools, { toolkit } from "../../components/Tools";
 import { Voice, Local } from "../../components/Experience";
@@ -31,10 +32,10 @@ export default function Introduction() {
       <div className="actions">
         <Voice text={spokenProfile} />
         <Social />
-        <a href="/resume.pdf" download>
+        <a href={sitePath("/resume.pdf")} download>
           Résumé ↓
         </a>
-        <a href="/recruiter/">Recruiter view →</a>
+        <a href={sitePath("/recruiter/")}>Recruiter view →</a>
       </div>
       <Tools label="My toolkit" items={toolkit} />
       <section id="journey">
@@ -44,7 +45,7 @@ export default function Introduction() {
         </h2>
         <div className="timeline">
           <div className="traveler" aria-hidden="true">
-            <img src="/avatar.webp" alt="" />
+            <img src={sitePath("/avatar.webp")} alt="" />
           </div>
           {roles.map(([date, title, description]) => (
             <article key={date}>
@@ -59,7 +60,7 @@ export default function Introduction() {
         <small>Experience / Selected credentials</small>
         <h2>Certifications</h2>
         <p>
-          Highlights from <a href="/resume.pdf">my résumé ↗</a> covering data
+          Highlights from <a href={sitePath("/resume.pdf")}>my résumé ↗</a> covering data
           infrastructure, analytics and agent development.
         </p>
         <div className="tiles">
@@ -108,7 +109,7 @@ export default function Introduction() {
           </a>
           . They’re a glimpse of my experiments with graphics and sound.
         </p>
-        <a href="/notebook/">Read my engineering notes →</a>
+        <a href={sitePath("/notebook/")}>Read my engineering notes →</a>
       </section>
     </main>
   );

@@ -1,3 +1,4 @@
+import { sitePath } from "../../../lib/sitePath";
 import { projects, papers } from "../../../lib/projects";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import StudyResults from "../../../components/StudyResults";
@@ -19,7 +20,7 @@ export default async function Project({
   const campus = slug === "campus-surveillance";
   return (
     <main className="wrap content case">
-      <a href="/#projects" className="back">
+      <a href={sitePath("/#projects")} className="back">
         ← All projects
       </a>
       <div className="caseIntro">
@@ -46,7 +47,7 @@ export default async function Project({
               </a>
             )}
             {paper && (
-              <a className="secondary" href={"/research/#" + p.slug}>
+              <a className="secondary" href={sitePath("/research/#" + p.slug)}>
                 Citation &amp; BibTeX
               </a>
             )}
@@ -127,13 +128,13 @@ export default async function Project({
             ↗
           </a>
           {campus && (
-            <a href="/studio/?system=video#architecture">
+            <a href={sitePath("/studio/?system=video#architecture")}>
               Explore video pipeline →
             </a>
           )}
-          {paper && <a href={"/research/#" + p.slug}>Authors and citation →</a>}
+          {paper && <a href={sitePath("/research/#" + p.slug)}>Authors and citation →</a>}
           {p.architecture && (
-            <a href="/studio/?system=gateway#architecture">
+            <a href={sitePath("/studio/?system=gateway#architecture")}>
               Explore agent gateway →
             </a>
           )}
@@ -141,10 +142,10 @@ export default async function Project({
         </aside>
       </div>
       <div className="actions">
-        <a className="secondary" href="/#projects">
+        <a className="secondary" href={sitePath("/#projects")}>
           All projects
         </a>
-        <a className="nextCase" href={"/projects/" + next.slug + "/"}>
+        <a className="nextCase" href={sitePath("/projects/" + next.slug + "/")}>
           {next.title} <ArrowRight size={18} />
         </a>
       </div>

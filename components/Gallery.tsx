@@ -1,4 +1,5 @@
 "use client";
+import { sitePath } from "../lib/sitePath";
 import { useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -161,7 +162,7 @@ export default function Gallery() {
         >
           <div className="previewBody" key={current.slug}>
             <a
-              href={path}
+              href={sitePath(path)}
               className="artLink"
               aria-label={"Explore " + current.title}
               onPointerMove={(e) => {
@@ -186,7 +187,7 @@ export default function Gallery() {
             <div className="workBody">
               <small>{current.highlight}</small>
               <h3>
-                <a href={path}>{current.title}</a>
+                <a href={sitePath(path)}>{current.title}</a>
               </h3>
               <p>{current.summary}</p>
               {current.tools.length ? (
@@ -199,7 +200,7 @@ export default function Gallery() {
                 </div>
               )}
               <div className="workLinks">
-                <a href={path}>
+                <a href={sitePath(path)}>
                   View project <ArrowRight size={17} />
                 </a>
                 <a href={current.demo || current.source}>
@@ -220,7 +221,7 @@ export default function Gallery() {
       <noscript>
         {projects.map((p) => (
           <p key={p.slug}>
-            <a href={"/projects/" + p.slug + "/"}>{p.title} →</a>
+            <a href={sitePath("/projects/" + p.slug + "/")}>{p.title} →</a>
           </p>
         ))}
       </noscript>

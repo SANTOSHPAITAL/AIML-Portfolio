@@ -2,7 +2,7 @@
 
 **Curiosity in Code** is my portfolio of AI engineering, applied machine learning and research. It pairs six project walkthroughs with two publications, an interactive AI lab and a portfolio assistant that answers questions from local notes.
 
-[Explore the code](docs/PORTFOLIO_BLUEPRINT.md) · [Run locally](docs/01-setup.md) · [Update content](docs/02-content.md) · [Test and release](docs/03-release.md)
+[Live portfolio](https://santoshpaital.github.io/AIML-Portfolio/) ? [Explore the code](docs/PORTFOLIO_BLUEPRINT.md) · [Run locally](docs/01-setup.md) · [Update content](docs/02-content.md) · [Test and release](docs/03-release.md)
 
 ![Portfolio home with an illustrated welcome, Odia greeting and technology logos](docs/images/home.jpg)
 
@@ -74,7 +74,7 @@ Open [the static preview](http://127.0.0.1:3100/). Keep it running and use a sec
 npm.cmd test
 ```
 
-The static build writes `out/`. Serve its contents at the origin root. A Git push updates source control. Publishing the website takes a separate hosting step.
+The local export runs at the domain root. A push to main triggers [GitHub Pages deployment](.github/workflows/pages.yml) with the project URL prefix.
 
 ## Maintainer guides
 

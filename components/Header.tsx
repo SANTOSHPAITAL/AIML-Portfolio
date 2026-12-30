@@ -1,4 +1,5 @@
 "use client";
+import { sitePath } from "../lib/sitePath";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Local } from "./Experience";
 const labels = [
@@ -27,14 +28,14 @@ export default function Header() {
   return (
     <header>
       <div className="wrap bar">
-        <a href="/" aria-label="Santosh Kumar Paital home">
-          <img src="/mark.svg" width="60" height="40" alt="" />
+        <a href={sitePath("/")} aria-label="Santosh Kumar Paital home">
+          <img src={sitePath("/mark.svg")} width="60" height="40" alt="" />
         </a>
         <nav className={open ? "show" : ""}>
           {routes.map(([title, url], i) => (
             <a
               key={title}
-              href={url}
+              href={sitePath(url)}
               onClick={() => toggle(false)}
               aria-current={
                 path.replace(/\/$/, "") === url.replace(/\/$/, "")
@@ -48,7 +49,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <a className="contact" href="/#contact" onClick={() => toggle(false)}>
+        <a className="contact" href={sitePath("/#contact")} onClick={() => toggle(false)}>
           <Local hi="संपर्क" or="ଯୋଗାଯୋଗ">
             Let's talk
           </Local>{" "}

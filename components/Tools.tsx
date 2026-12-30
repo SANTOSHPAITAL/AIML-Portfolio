@@ -1,3 +1,4 @@
+import { sitePath } from "../lib/sitePath";
 const names: Record<string, string> = {
   vision: "Computer vision",
   python: "Python",
@@ -42,7 +43,7 @@ export default function Tools({
       {label && <small>{label}</small>}
       {items.map((id) => (
         <span key={id}>
-          <img src={"/tools/" + id + ".svg"} width={28} height={28} alt="" />
+          <img src={sitePath("/tools/" + id + ".svg")} width={28} height={28} alt="" />
           {names[id]}
         </span>
       ))}

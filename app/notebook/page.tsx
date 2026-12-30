@@ -1,3 +1,4 @@
+import { sitePath } from "../../lib/sitePath";
 const notes = [
   [
     "Where a research agent should stop",
@@ -48,7 +49,7 @@ export default function Notes() {
           <h3>{title}</h3>
           <p>{a}</p>
           <p>{b}</p>
-          <a href={url}>Explore the example →</a>
+          <a href={sitePath(url)}>Explore the example →</a>
         </article>
       ))}
     </main>

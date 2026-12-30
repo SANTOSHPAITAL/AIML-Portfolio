@@ -174,7 +174,7 @@ small,
   gap: 14px;
 }
 .eyebrow i {
-  background: url("/wheel.svg") center/contain no-repeat;
+  background: url("../public/wheel.svg") center/contain no-repeat;
   width: 29px;
   height: 29px;
 }
@@ -589,7 +589,7 @@ main.content {
 .wheel {
   position: absolute;
   inset: -7%;
-  background: url("/wheel.svg") center/contain no-repeat;
+  background: url("../public/wheel.svg") center/contain no-repeat;
   opacity: 0.14;
   animation: turn 160s linear infinite;
 }
@@ -751,7 +751,7 @@ footer:before {
   transform: rotate(3deg);
 }
 .portrait img {
-  background: #ffe7c8 url("/wheel.svg") center/120% no-repeat;
+  background: #ffe7c8 url("../public/wheel.svg") center/120% no-repeat;
   background-blend-mode: screen;
   width: 100%;
   aspect-ratio: 4/5;

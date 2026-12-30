@@ -1,3 +1,4 @@
+import { sitePath } from "../lib/sitePath";
 import { existsSync } from "node:fs";
 import path from "node:path";
 export default function Portrait() {
@@ -7,7 +8,7 @@ export default function Portrait() {
   return (
     <figure className="portrait">
       <img
-        src={photo ? "/" + photo : "/avatar.webp"}
+        src={sitePath(photo ? "/" + photo : "/avatar.webp")}
         alt={photo ? "Santosh Kumar Paital" : "Illustrated avatar of Santosh"}
         className={photo ? "photo" : ""}
       />

@@ -1,3 +1,4 @@
+import { sitePath } from "../lib/sitePath";
 import { Voice, Local } from "../components/Experience";
 import { intro, email, github } from "../lib/projects";
 import Welcome from "../components/Welcome";
@@ -41,7 +42,7 @@ export default function Home() {
                 </Local>{" "}
                 <ArrowDown />
               </a>
-              <a className="secondary" href="/introduction/">
+              <a className="secondary" href={sitePath("/introduction/")}>
                 <UserRound />
                 <Local hi="परिचय" or="ପରିଚୟ">
                   Introduction
@@ -73,10 +74,10 @@ export default function Home() {
         </aside>
         <Gallery />
         <div className="actions">
-          <a className="secondary" href="/research/">
+          <a className="secondary" href={sitePath("/research/")}>
             View research <ArrowRight />
           </a>
-          <a className="secondary" href="/lab/">
+          <a className="secondary" href={sitePath("/lab/")}>
             Open AI Lab <ArrowRight />
           </a>
         </div>
@@ -119,7 +120,7 @@ export default function Home() {
               "/recruiter/",
             ],
           ].map(([name, desc, url]) => (
-            <a key={url} href={url}>
+            <a key={url} href={sitePath(url)}>
               <h3>{name} ↗</h3>
               <p>{desc}</p>
             </a>
@@ -132,7 +133,7 @@ export default function Home() {
           <a href="https://researchforge-santosh.streamlit.app/">
             ResearchForge demo ↗
           </a>
-          <a href="/research/">Published surveys ↗</a>
+          <a href={sitePath("/research/")}>Published surveys ↗</a>
         </div>
       </section>
       <footer id="contact">

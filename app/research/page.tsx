@@ -1,3 +1,4 @@
+import { sitePath } from "../../lib/sitePath";
 import Tools from "../../components/Tools";
 import { papers, projects } from "../../lib/projects";
 
@@ -51,7 +52,7 @@ export default function Research() {
                 >
                   Download BibTeX
                 </a>
-                <a href={"/projects/" + project.slug + "/"}>
+                <a href={sitePath("/projects/" + project.slug + "/")}>
                   Explore project →
                 </a>
               </div>

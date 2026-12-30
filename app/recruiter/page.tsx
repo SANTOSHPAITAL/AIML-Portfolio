@@ -1,3 +1,4 @@
+import { sitePath } from "../../lib/sitePath";
 import {
   roles,
   certs,
@@ -18,7 +19,7 @@ export default function Quick() {
         generative AI and retrieval roles. Contact me to confirm availability.
       </p>
       <div className="actions">
-        <a className="primary" download href="/resume.pdf">
+        <a className="primary" download href={sitePath("/resume.pdf")}>
           Download résumé
         </a>
         <a href={"mailto:" + email}>{email}</a>
@@ -33,11 +34,11 @@ export default function Quick() {
         <article>
           <small>Selected work</small>
           {projects.slice(0, 3).map((p) => (
-            <a key={p.slug} href={"/projects/" + p.slug + "/"}>
+            <a key={p.slug} href={sitePath("/projects/" + p.slug + "/")}>
               {p.title} →
             </a>
           ))}
-          <a href="/research/">IEEE &amp; CEUR publications →</a>
+          <a href={sitePath("/research/")}>IEEE &amp; CEUR publications →</a>
         </article>
         <article>
           <small>Credentials</small>
@@ -46,7 +47,7 @@ export default function Quick() {
               {c[0]} · {c[1]}
             </p>
           ))}
-          <a href="/introduction/#credentials">All highlights →</a>
+          <a href={sitePath("/introduction/#credentials")}>All highlights →</a>
         </article>
       </div>
       {[roles[3], roles[1], roles[0]].map(([date, title, desc]) => (

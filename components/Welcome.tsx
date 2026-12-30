@@ -1,4 +1,5 @@
 "use client";
+import { sitePath } from "../lib/sitePath";
 import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 const greetings = [
@@ -45,7 +46,7 @@ export default function Welcome() {
     >
       <div className="wheel" />
       <img
-        src="/avatar.webp"
+        src={sitePath("/avatar.webp")}
         fetchPriority="high"
         alt="Illustrated engineer waving in a terracotta kurta with a laptop"
       />

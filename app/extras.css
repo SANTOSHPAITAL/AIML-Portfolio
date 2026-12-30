@@ -221,7 +221,7 @@ dialog input,
 .heritage {
   background:
     linear-gradient(85deg, var(--surface) 45%, transparent),
-    url("/wheel.svg") 115% center/43% auto no-repeat;
+    url("../public/wheel.svg") 115% center/43% auto no-repeat;
 }
 .heritage p {
   background: var(--surface);
@@ -518,7 +518,7 @@ section[id] {
   top: -7px;
   width: 80px;
   height: 80px;
-  background: url("/wheel.svg") center/contain;
+  background: url("../public/wheel.svg") center/contain;
   transform: rotate(var(--turn, 0deg));
   z-index: -1;
 }

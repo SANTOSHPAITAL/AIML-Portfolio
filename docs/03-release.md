@@ -89,12 +89,10 @@ git ls-remote origin refs/heads/main
 
 The two commit hashes should match. If the push is rejected, inspect the remote changes. Avoid force-pushing over another contributor’s work.
 
-## Step 6. Publish a site change
+## Step 6. Verify GitHub Pages
 
-1. Use the tested commit on your static host. For a Git-based build, install with `npm ci`, build with `npm run build` and set the publish directory to `out`. For manual uploads, publish the contents of `out/` including `_next/`.
-2. Serve the site at the domain root over HTTPS. Enable directory index handling so `/research/` serves `research/index.html`. Check that the host includes directories beginning with an underscore.
-3. The current export uses root-relative links and assets. Hosting under `/AIML-Portfolio/` needs a base path and an audit of hardcoded links, images and downloads before rebuilding. A dedicated domain root fits the current configuration.
-4. Open the deployed page in a fresh browser. Refresh `/projects/cordonplane/` directly, inspect the logos and styles, open the résumé and test SRD. Check for missing files in the browser network panel.
-5. Record the deployed commit and retain the last working release. If a regression appears, restore that release on the host. For a shared branch, use `git revert <commit-hash>` with the actual offending commit, then rebuild, test and publish again.
-
-A GitHub push updates the repository. This repository does not include a deployment workflow. Check the host’s release status separately.
+1. Push the tested commit to main. [Publish portfolio](../.github/workflows/pages.yml) installs locked dependencies, builds with NEXT_PUBLIC_BASE_PATH set to /AIML-Portfolio and uploads only the exported out directory.
+2. Open [Actions](https://github.com/SANTOSHPAITAL/AIML-Portfolio/actions/workflows/pages.yml) and verify both build and deploy succeed for that commit. If needed, use Run workflow on main to retry.
+3. Open [the live site](https://santoshpaital.github.io/AIML-Portfolio/). Refresh a project directly, check styles and logos, download the r?sum? and follow a suggested SRD link.
+4. For new internal URLs, use [sitePath](../lib/sitePath.ts) on links and public assets. Default development and preview builds run at the domain root. Leave the base path unset for those builds.
+5. If a release introduces a regression, revert the offending commit with git revert, test locally and push the revert to main. Verify the replacement deployment.

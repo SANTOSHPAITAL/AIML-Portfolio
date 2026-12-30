@@ -1,4 +1,5 @@
 "use client";
+import { sitePath } from "../../lib/sitePath";
 import { useState, useEffect } from "react";
 import { projects } from "../../lib/projects";
 const systems = [
@@ -116,7 +117,7 @@ export default function Studio() {
         </small>
         <Diagram key={index} items={systems[index].slice(1)} />
         {project && (
-          <a className="secondary" href={"/projects/" + project.slug + "/"}>
+          <a className="secondary" href={sitePath("/projects/" + project.slug + "/")}>
             Open project →
           </a>
         )}

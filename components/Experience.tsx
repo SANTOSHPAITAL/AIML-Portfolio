@@ -1,4 +1,5 @@
 "use client";
+import { sitePath } from "../lib/sitePath";
 import { useEffect, useRef, useState, createContext, useContext } from "react";
 import { Sparkles, X, Send, Compass, Sun, Moon, Music } from "lucide-react";
 import { Voice, SpeechSettings } from "./Narration";
@@ -66,14 +67,14 @@ function Assistant() {
   function ask(q: string) {
     const question = q.trim();
     if (!question) return;
-    const current = location.pathname.match(/^\/projects\/([^/]+)/)?.[1];
+    const current = location.pathname.match(/\/projects\/([^/]+)/)?.[1];
     const reply = chat(question, last?.topic || (!last ? current : undefined));
     save([...log.slice(-11), { question, id: Date.now(), ...reply }]);
   }
   return (
     <section className="chat">
       <div className="chatHeading">
-        <img src="/avatar.webp" alt="" />
+        <img src={sitePath("/avatar.webp")} alt="" />
         <div>
           <h3>Ask Santosh AI</h3>
           <span>SRD · {meaning}</span>
@@ -101,7 +102,7 @@ function Assistant() {
               <p>{a.text}</p>
               <div className="replyActions">
                 {a.url && (
-                  <a href={a.url} target="_blank" rel="noreferrer">
+                  <a href={sitePath(a.url)} target="_blank" rel="noreferrer">
                     {a.label} ↗
                   </a>
                 )}
@@ -285,7 +286,7 @@ export default function Experience({
                 )
                 .map(([name, href]) => (
                   <a
-                    href={href}
+                    href={sitePath(href)}
                     key={name}
                     onClick={() => box.current?.close()}
                   >
