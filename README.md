@@ -1,83 +1,19 @@
-# AIML-Portfolio
+# Santosh Kumar Paital · AI/ML portfolio
 
-Portfolio project for **Santosh Kumar Paital** — AI/ML and Software Engineer (Research and Applied AI).
+Next.js static site with a procedural Canvas sculpture, separate introduction, project walkthroughs, research summaries and an interactive attention calculation.
 
-Active architecture: **Packet Dive** (Next.js App Router, TypeScript, static export, Tailwind CSS, GSAP ScrollTrigger, Lenis, SVG/CSS portal graphics).
+## Local development
 
-> Status: **Project and file setup only.** Implementation has not started yet.
+Run `npm ci` and `npm run dev` with Node.js 22 or newer.
+Run `npm run build` to generate the static site in `out/`. Serve that directory at the root of the host.
 
-## Repository Structure
+For a local production preview with Python installed, run `npm run preview` and open http://127.0.0.1:3100/. With that server running, `npm test` uses installed Microsoft Edge to check desktop and phone layouts.
 
-```text
-AIML-Portfolio/
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── projects/[slug]/page.tsx
-│   ├── research/page.tsx
-│   ├── lab/page.tsx
-│   ├── notes/[slug]/page.tsx
-│   ├── sitemap.ts
-│   ├── robots.ts
-│   └── opengraph-image.tsx
-├── components/
-│   ├── hud/
-│   ├── sections/
-│   ├── cards/
-│   └── ui/
-├── zoom/
-│   ├── ZoomController.tsx
-│   ├── timeline.ts
-│   ├── scenes/
-│   │   ├── NetworkScene.tsx
-│   │   ├── TerminalScene.tsx
-│   │   ├── AttentionPortal.tsx
-│   │   └── ResponseScene.tsx
-│   └── assets/
-├── lab/
-│   ├── agent-trace/
-│   ├── attention/
-│   └── embeddings/
-├── content/
-│   ├── profile.yaml
-│   ├── experience.yaml
-│   ├── projects/
-│   ├── research/
-│   └── notes/
-├── lib/
-│   ├── content.ts
-│   ├── capability.ts
-│   ├── motion-preference.ts
-│   ├── visibility.ts
-│   └── analytics.ts
-├── public/
-│   ├── fonts/
-│   ├── posters/
-│   └── sequences/
-├── styles/
-│   └── tokens.css
-├── tests/
-│   ├── accessibility.spec.ts
-│   ├── navigation.spec.ts
-│   └── performance.spec.ts
-├── docs/
-│   └── PORTFOLIO_BLUEPRINT.md
-├── .env.example
-├── .gitignore
-├── package.json
-└── README.md
-```
+## Editing
 
-## Notes
-
-- Add your resume PDF at `public/resume.pdf` before launch.
-- Replace every `[INSERT: ...]` and confirm every `[VERIFY: ...]` marker in `content/` and `docs/PORTFOLIO_BLUEPRINT.md` before publishing.
-- Active blueprint: [docs/PORTFOLIO_BLUEPRINT.md](./docs/PORTFOLIO_BLUEPRINT.md)
-- GitHub remote: `https://github.com/SANTOSHPAITAL/AIML-Portfolio.git`
-
-## Roadmap
-
-1. **Phase 1 — Shippable MVP:** Fill content, build semantic pages, HUD, and Index Mode, deploy.
-2. **Phase 2 — Zoom engine prototype:** Terminal-to-attention transition prototype and device testing.
-3. **Phase 3 — Integration and Lab:** Six scroll stages + agent trace replay and reduced-motion fallbacks.
-4. **Phase 4 — Hardening and launch:** Profiling, Lighthouse, SEO, metadata, accessibility, and link checks.
+- Profile, projects, selected credentials and publications live in `lib/projects.ts`. Résumé figures are self-reported. The public PDF is the supplied document, including contact details. Review it before a public deployment.
+- `lib/chat.ts` handles SRD (Source to Reach the Destination), project context and follow-ups with a small Naive Bayes classifier. The last 12 turns stay in the current tab until New chat clears them. `lib/answers.ts` ranks general answers by term overlap and rarity. Update these summaries with their sources. The assistant uses no external language model. Narration uses the browser speech API. On Windows it prefers Microsoft Ravi. Select another installed Indian English voice using the compass menu or Ctrl K. Devices without a local Indian English voice use their browser’s language fallback.
+- Press Ctrl K or use the compass for navigation, night mode, introductory translations, AI transparency and optional synthesized music. Longer technical articles remain in English.
+- The illustrated character stays on the home page. Add `public/portrait.jpg` (or .jpeg, .png, .webp) and rebuild to replace the introduction illustration.
+- Project stacks and profile skills come from the résumé and linked repositories. Devicon assets and their license are in `public/tools/`. The original content templates are reference material only.
+- Before publishing, review the first-person notebook drafts, confirm your preferred contact details and add personal credential verification URLs if available.

@@ -1,0 +1,17 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+export default function Portrait() {
+  const photo = ["jpg", "jpeg", "png", "webp"]
+    .map((ext) => "portrait." + ext)
+    .find((file) => existsSync(path.join(process.cwd(), "public", file)));
+  return (
+    <figure className="portrait">
+      <img
+        src={photo ? "/" + photo : "/avatar.webp"}
+        alt={photo ? "Santosh Kumar Paital" : "Illustrated avatar of Santosh"}
+        className={photo ? "photo" : ""}
+      />
+      <figcaption>Santosh Kumar Paital</figcaption>
+    </figure>
+  );
+}
