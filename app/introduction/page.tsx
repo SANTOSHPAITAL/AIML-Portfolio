@@ -3,14 +3,8 @@ import Portrait from "../../components/Portrait";
 import Tools, { toolkit } from "../../components/Tools";
 import { Voice, Local } from "../../components/Experience";
 import Social from "../../components/Social";
-import {
-  roles,
-  certs,
-  profile,
-  skills,
-  spokenProfile,
-} from "../../lib/projects";
-import { Award } from "lucide-react";
+import { roles, profile, skills, spokenProfile } from "../../lib/projects";
+import { CertificationCards } from "../../components/Certifications";
 export default function Introduction() {
   return (
     <main className="wrap content">
@@ -60,19 +54,10 @@ export default function Introduction() {
         <small>Experience / Selected credentials</small>
         <h2>Certifications</h2>
         <p>
-          Highlights from <a href={sitePath("/resume.pdf")}>my résumé ↗</a> covering data
-          infrastructure, analytics and agent development.
+          Highlights from <a href={sitePath("/resume.pdf")}>my résumé ↗</a>{" "}
+          covering data infrastructure, analytics and agent development.
         </p>
-        <div className="tiles">
-          {certs.map(([issuer, name, area]) => (
-            <article key={issuer}>
-              <Award />
-              <small>{issuer}</small>
-              <h3>{name}</h3>
-              <p>{area}</p>
-            </article>
-          ))}
-        </div>
+        <CertificationCards />
       </section>
       <small>Technical universe</small>
       <h3>From data to deployment</h3>

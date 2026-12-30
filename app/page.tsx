@@ -1,3 +1,4 @@
+import { CertificationStrip } from "../components/Certifications";
 import { sitePath } from "../lib/sitePath";
 import { Voice, Local } from "../components/Experience";
 import { intro, email, github } from "../lib/projects";
@@ -63,6 +64,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <CertificationStrip />
       <blockquote className="wrap motto">
         <Local
           hi="मॉडल उदाहरणों से सीखता है। एक इंजीनियर उन उदाहरणों से सीखता है जहाँ मॉडल चूक जाता है।"

@@ -1120,3 +1120,106 @@ body::before,
     font-size: 21px;
   }
 }
+
+.certStrip,
+.issuerRow,
+.certHeading span,
+.credentialTiles article .issuerHead {
+  display: flex;
+  align-items: center;
+}
+.certStrip {
+  gap: clamp(24px, 5vw, 80px);
+  padding: 22px 0;
+  border-block: 1px solid var(--line);
+}
+.certHeading strong {
+  font: 700 22px var(--heading);
+  letter-spacing: -0.04em;
+}
+.certHeading span {
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-top: 4px;
+}
+.issuerRow {
+  flex: 1;
+  justify-content: space-between;
+  gap: 12px;
+}
+.issuerRow a,
+.credentialTiles article .issuerHead {
+  border: 1px solid var(--border);
+  background: #fffdf9;
+  border-radius: 14px;
+}
+.issuerRow a {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  flex: 1;
+  height: 64px;
+}
+.issuerLogo {
+  display: block;
+  object-fit: contain;
+  width: var(--logo-width, 122px);
+  height: 32px;
+  max-width: 84%;
+}
+.issuerLogo[data-issuer="IBM"] {
+  --logo-width: 65px;
+}
+.issuerLogo[data-issuer="Infosys"] {
+  --logo-width: 79px;
+}
+.issuerLogo[data-issuer="Oracle"] {
+  --logo-width: 110px;
+}
+.credentialTiles article .issuerHead {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 21px;
+  flex-wrap: wrap;
+}
+.issuerHead small {
+  font:
+    700 13px "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0;
+  color: #70442f;
+  text-transform: none;
+}
+.credentialTiles article {
+  scroll-margin-top: 100px;
+}
+.credentialTiles article:target,
+.issuerRow a:is(:hover, :focus-visible) {
+  border-color: var(--brand);
+  box-shadow: 0 8px 22px #a44f151c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .issuerRow a:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 850px) {
+  .certStrip {
+    display: block;
+  }
+  .certHeading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .issuerRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
