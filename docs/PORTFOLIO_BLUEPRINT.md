@@ -1,137 +1,67 @@
-# PORTFOLIO_BLUEPRINT.md
+# Portfolio architecture
 
-**Owner:** Santosh Kumar Paital
-**Focus:** AI/ML and software engineering, research and applied AI
-**Concept:** Packet Dive. A visitor follows one request from the live internet, into a terminal, through an attention portal, and out into real engineering work.
+[README](../README.md) · [Setup](01-setup.md) · [Edit content](02-content.md) · [Test and release](03-release.md)
 
-**Placeholder rule:** Replace every `[INSERT: ...]` before launch. Every `[VERIFY: ...]` is a known detail that you must confirm before publishing. All time estimates assume one developer working part-time and are planning guesses, not commitments.
+The portfolio is a statically exported Next.js App Router application. TypeScript holds the project and profile data. React components handle interactions in the visitor’s browser. The site can run on a static file server.
 
----
+```mermaid
+flowchart TD
+  Data["lib/projects.ts"] --> Pages["App Router pages"]
+  Layout["Layout, fonts and CSS"] --> Pages
+  Pages --> Build["Next.js static export"]
+  Assets["public assets"] --> Build
+  Build --> Files["out directory"]
+  Files --> Browser["Browser"]
+  Browser --> UI["Gallery, Studio and Lab"]
+  Browser --> Experience["Experience and SRD"]
+  Experience --> Chat["Intent matching and local answers"]
+  Experience --> Storage["Browser storage"]
+  Experience --> Voice["Speech synthesis"]
+```
 
-## 1. Strategic Positioning & Core Narrative
+## Rendering sequence
 
-### Hero statement
+1. [Layout](../app/layout.tsx) loads metadata, local Fontsource fonts, shared styles, navigation and the client experience. Manrope and Space Grotesk are paired with script-specific Noto fonts.
+2. [Project data](../lib/projects.ts) supplies project records, papers, credentials, experience and narration copy. The [project template](../app/projects/%5Bslug%5D/page.tsx) enumerates slugs with `generateStaticParams`.
+3. [Next configuration](../next.config.mjs) selects static export and trailing slashes. A build emits HTML, styles, JavaScript and public assets to `out/`. Each project gets a directory with an `index.html`.
+4. After the browser loads a page, React activates interactive controls. Changing source data requires another build. There is no runtime content database.
 
-> **I take AI from research question to running software.**
+## Route map
 
-**Subheadline**
+| URL | Entry point | Responsibility |
+| --- | --- | --- |
+| `/` | [Home](../app/page.tsx) | Welcome, `#projects`, `#explore` and `#contact` |
+| `/introduction/` | [Profile](../app/introduction/page.tsx) | Biography, narration, journey and credentials |
+| `/recruiter/` | [Recruiter](../app/recruiter/page.tsx) | Selected work, qualifications and résumé |
+| `/projects/<slug>/` | [Project detail](../app/projects/%5Bslug%5D/page.tsx) | Methods, limitations, supporting evidence and next project |
+| `/research/` | [Research](../app/research/page.tsx) | Publication records and citations |
+| `/studio/` | [Studio](../app/studio/page.tsx) | Interactive system diagrams with URL-selectable examples |
+| `/lab/` | [Lab](../app/lab/page.tsx) | Attention visualization and browser experiments |
+| `/notebook/` | [Notebook](../app/notebook/page.tsx) | Short technical articles |
 
-> AI/ML and software engineer working in research and applied AI.
-> Published work in computer vision and health, and a deployed multi-agent research platform.
+## Visual system and motion
 
-`[VERIFY: subheadline matches your publications and that the ResearchForge demo is live]`
+- [Base styles](../app/style.css) define the ivory and terracotta palette, typography, layout and theme rules. The wheel and weave SVGs add low-opacity references to Odisha.
+- [Additional styles](../app/extras.css) and [project styles](../app/projects.css) cover specialized views. [Welcome](../components/Welcome.tsx) handles greetings and tilt. [ZoomController](../zoom/ZoomController.tsx) draws procedural scenes.
+- [Gallery](../components/Gallery.tsx) filters an ordered list and selects one preview at a time. [ProjectArt](../components/ProjectArt.tsx) selects icons by slug. [Tools](../components/Tools.tsx) resolves tool IDs to local SVGs and labels.
 
-### Core metaphor: follow the request
+## How Ask SRD answers a question
 
-| Depth | World | Question it answers |
-|---|---|---|
-| 0: Network | A request route across labeled nodes | Who is this? |
-| 1: Terminal | The request lands in a shell | What can he run? |
-| 2: Attention | Tokens link through attention lines | Does he understand the models? |
-| 3: Artifacts | Projects as inspectable systems | What has he built? |
-| 4: Evidence | Papers, demos, depth matrix | Can he prove it? |
-| 5: Response | The request returns with contact details | How do I reach him? |
+1. [Experience](../components/Experience.tsx) accepts up to 300 characters and provides the previous topic or initial project context.
+2. [Chat](../lib/chat.ts) recognizes names and aliases, checks patterns and uses a small multinomial Naive Bayes classifier to distinguish intents. Project context lets a visitor ask “What tools did it use?” without repeating a title.
+3. [Answers](../lib/answers.ts) ranks local portfolio entries using keyword and text matches. Specific tags carry more weight than ordinary body words. Low-confidence queries can fall back to contact guidance.
+4. The interface displays a response and relevant links. [Narration](../components/Narration.tsx) uses browser speech synthesis for optional playback. The assistant has no hosted model, live web search or access to private project systems.
 
-### Dual-mode UX
+| State | Lifetime |
+| --- | --- |
+| Chat history | `sessionStorage` key `srd:turns:v1` holds up to 12 exchanges in the tab. **New chat** clears history. |
+| Language, theme and transparency | `localStorage` retains preferences for this origin. Introductory translations cover selected interface text. |
+| Voice preference | `localStorage` key `portfolio.indianEnglish` remembers the choice. Available voices depend on the browser and operating system. |
 
-| | Immersive Zoom Mode | Fast Index Mode |
-|---|---|---|
-| Audience | Peers, engineers, curious hiring managers | Recruiters with 15 seconds |
-| Behavior | Scroll drives the camera | Normal document, no pinning |
-| Content | Same HTML | Same HTML |
-| Entry | Default on capable desktop | `?view=index`, the toggle, or automatic fallback |
+## AI Lab and Studio
 
-**Contract:** Index Mode is the base page. Zoom Mode is an enhancement layered on it. If JavaScript fails, the visitor still gets the full portfolio.
+The Lab uses small, inspectable examples. The attention view computes scores from example vectors and normalizes them with softmax. [Experiments](../components/Experiments.tsx) illustrates tokenization, neural activations, similarity, image brightness, retrieval and agent steps. Studio diagrams explain design decisions. Neither feature connects to the private campus system.
 
----
+## Historical material
 
-## 2. Chosen Concept & Backup
-
-- **Flagship:** Option 1 — Z-axis fly-through and 3D-type portal (SVG mask / `clip-path`, semantic HTML, CSS 3D transforms, GSAP ScrollTrigger, Lenis).
-- **Two-week backup:** Flat CSS version of Option 2 (interactive terminal frame scales past viewer).
-- **Deferred / Lab-only:** Option 3 (scroll-controlled frame sequence) and Option 4 (3D Gaussian Splatting experiment).
-
----
-
-## 3. Scroll-by-Scroll Zoom Choreography (`600vh` desktop track)
-
-- **Stage 1: Network (0% to 12%)** — Route lines, 8–12 nodes, request dot travels to `santosh.dev` `[INSERT: your domain]`.
-- **Stage 2: Terminal (12% to 28%)** — Frame scales 0.35 → 1; `$ whoami` and `$ ls ./work` resolve line by line.
-- **Stage 3: Attention portal (28% to 44%)** — Sentence splits into tokens; curved SVG lines; circular `clip-path` expands 0% → 150%.
-- **Stage 4: Artifacts (44% to 72%)** — Three project panels arrive from depth (44–53, 53–63, 63–72).
-- **Stage 5: Evidence (72% to 86%)** — Two paper cards, `Open the AI Lab`, short depth matrix.
-- **Stage 6: Response (86% to 100%)** — Route lines reverse, `200 OK`, contact panel, footer.
-
-**Global rules:** Animate `transform`, `opacity`, and `clip-path` only. Readable text rests at `scale(1)`. No wheel hijacking or forced snapping.
-
----
-
-## 4. Routes & Stack
-
-### Routes
-
-- `/` — Journey, or full index
-- `/projects/[slug]` — Case study (ResearchForge, Campus Surveillance System, Chronic Disease Prediction)
-- `/research` — Publications (CEUR-WS campus surveillance survey, IEEE 2024 pediatric brain stroke detection)
-- `/lab` — Browser-based demos (agent trace replay, attention explorer, embedding neighbors)
-- `/notes/[slug]` — Optional technical writing (hide until two notes exist)
-- `/resume.pdf` — Resume
-
-### Stack
-
-| Layer | Choice |
-|---|---|
-| Framework | Next.js App Router, TypeScript, static export |
-| Styling | Tailwind CSS with CSS variables |
-| Motion | GSAP ScrollTrigger |
-| Smooth scroll | Lenis, desktop only |
-| Portal graphics | SVG and CSS |
-| Optional 3D | React Three Fiber, lazy-loaded in Lab |
-| Content | MDX with schema validation |
-| Hosting | Vercel (or Cloudflare Pages / GitHub Pages) |
-| Analytics | Vercel Analytics (or Plausible / Umami) |
-
----
-
-## 5. Performance Budget
-
-- Desktop: 60 FPS; Mobile: 45 FPS target, 30 floor
-- Initial JS gzipped: 180 KB; Initial CSS: 40 KB; Fonts: 120 KB subsetted WOFF2
-- Total above-the-fold transfer: 500 KB
-- Mobile LCP < 2.5 s; CLS < 0.05; INP < 200 ms
-- Lazy Lab chunk: 300 KB plus clearly labeled models
-
----
-
-## 6. Design Tokens
-
-- `bg`: `#070B14`, `surface`: `#0F1626`, `surface-raised`: `#172136`, `border`: `#94ADD62E`
-- `text`: `#EEF3FB`, `text-muted`: `#A9B6CC`
-- `accent`: `#5CC8FF`, `attention`: `#FFB454`, `success`: `#4ADE9A`, `warning`: `#F5C451`, `error`: `#FF7A7A`
-- Fonts: Bricolage Grotesque (display/headings), IBM Plex Sans (card/body), IBM Plex Mono (terminal/code)
-- Motion: `ease-arrive: cubic-bezier(0.16, 1, 0.3, 1)`, `ease-travel: cubic-bezier(0.65, 0, 0.35, 1)`, `scrub: 0.4`, `ui-fast: 140ms`, `ui-standard: 240ms`, `route: 450ms max`
-
----
-
-## 7. Execution Roadmap
-
-1. **Phase 1 — Shippable MVP (week 1):** Fill profile, three projects, two papers, resume; semantic pages, HUD, Index Mode; deploy.
-2. **Phase 2 — Zoom engine prototype (week 2):** Terminal-to-attention transition prototype and device testing.
-3. **Phase 3 — Integration and Lab (weeks 3–4):** Six scroll stages + agent trace replay + reduced-motion/mobile fallbacks.
-4. **Phase 4 — Hardening and launch (week 5):** Profiling, Lighthouse (90+ perf, 95+ a11y/SEO), metadata, OpenGraph, sitemap, `Person` JSON-LD, link checks, 15-second user test.
-
-## 8. Pre-Launch Checklist
-
-- [ ] No `[INSERT: ...]` or `[VERIFY: ...]` remains on the site
-- [ ] Every metric states its dataset and method
-- [ ] No confidential employer information
-- [ ] No secrets or API keys in the repo or browser bundle
-- [ ] Resume matches the site
-- [ ] All text is selectable and appears in page source
-- [ ] Index, Resume, Projects, Research, and GitHub work from the first screen
-- [ ] Keyboard-only and screen-reader passes completed
-- [ ] Reduced-motion and no-JavaScript tests pass
-- [ ] Back button and deep links work
-- [ ] Tested on Chrome, Safari, Firefox, Android, and iOS
-- [ ] Copy email, BibTeX, and demo links work
-- [ ] Share preview looks correct on LinkedIn
+The [original Packet Dive design brief](https://github.com/SANTOSHPAITAL/AIML-Portfolio/blob/64a3a59ecf7a94966a6418745b576d3c085fcfac/docs/PORTFOLIO_BLUEPRINT.md) records earlier concepts. Templates under `content/`, files ending in `.todo` and placeholder specs are outside the active publishing and testing paths. Follow the [editing guide](02-content.md) for current source files.
