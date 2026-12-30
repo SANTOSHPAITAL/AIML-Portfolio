@@ -64,7 +64,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <CertificationStrip />
       <blockquote className="wrap motto">
         <Local
           hi="मॉडल उदाहरणों से सीखता है। एक इंजीनियर उन उदाहरणों से सीखता है जहाँ मॉडल चूक जाता है।"
@@ -75,6 +74,7 @@ export default function Home() {
           An engineer learns from the ones <em>it gets wrong.</em>
         </Local>
       </blockquote>
+      <CertificationStrip />
       <section className="wrap content" id="projects">
         <aside className="explain">
           The greeting rotates on a timer. The character follows pointer
