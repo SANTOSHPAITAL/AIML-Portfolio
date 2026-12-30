@@ -2,7 +2,7 @@
 
 **Curiosity in Code** is my portfolio of AI engineering, applied machine learning and research. It pairs six project walkthroughs with two publications, an interactive AI lab and a portfolio assistant that answers questions from local notes.
 
-[Live portfolio](https://santoshpaital.github.io/AIML-Portfolio/) ? [Explore the code](docs/PORTFOLIO_BLUEPRINT.md) · [Run locally](docs/01-setup.md) · [Update content](docs/02-content.md) · [Test and release](docs/03-release.md)
+[Live portfolio](https://santoshpaital.github.io/AIML-Portfolio/) · [Explore the code](docs/PORTFOLIO_BLUEPRINT.md) · [Run locally](docs/01-setup.md) · [Update content](docs/02-content.md) · [Test and release](docs/03-release.md)
 
 ![Portfolio home with an illustrated welcome, Odia greeting and technology logos](docs/images/home.jpg)
 

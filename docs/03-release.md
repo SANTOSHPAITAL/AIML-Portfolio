@@ -93,6 +93,6 @@ The two commit hashes should match. If the push is rejected, inspect the remote 
 
 1. Push the tested commit to main. [Publish portfolio](../.github/workflows/pages.yml) installs locked dependencies, builds with NEXT_PUBLIC_BASE_PATH set to /AIML-Portfolio and uploads only the exported out directory.
 2. Open [Actions](https://github.com/SANTOSHPAITAL/AIML-Portfolio/actions/workflows/pages.yml) and verify both build and deploy succeed for that commit. If needed, use Run workflow on main to retry.
-3. Open [the live site](https://santoshpaital.github.io/AIML-Portfolio/). Refresh a project directly, check styles and logos, download the r?sum? and follow a suggested SRD link.
+3. Open [the live site](https://santoshpaital.github.io/AIML-Portfolio/). Refresh a project directly, check styles and logos, download the résumé and follow a suggested SRD link.
 4. For new internal URLs, use [sitePath](../lib/sitePath.ts) on links and public assets. Default development and preview builds run at the domain root. Leave the base path unset for those builds.
 5. If a release introduces a regression, revert the offending commit with git revert, test locally and push the revert to main. Verify the replacement deployment.
