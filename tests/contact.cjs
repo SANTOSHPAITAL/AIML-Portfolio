@@ -6,6 +6,30 @@ const assert = require("node:assert/strict");
     const base = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3100";
     const p = await browser.newPage();
     p.setDefaultTimeout(12000);
+    let calls = 0,
+      accept = false;
+    await p.route("https://formsubmit.co/**", (route) => {
+      const payload = route.request().postDataJSON();
+      assert.equal(payload.email, "test+demo@example.org");
+      assert.equal(payload.message, "Research & ML? #1");
+      calls++;
+      return route.fulfill({
+        json: { success: String(accept) },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    });
+    await p.addInitScript(() => {
+      window.open = (url) => {
+        window.compose = url;
+      };
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          writeText: async (t) => {
+            window.saved = t;
+          },
+        },
+      });
+    });
     for (const width of [1360, 390]) {
       await p.setViewportSize({ width, height: 860 });
       await p.emulateMedia({
@@ -22,6 +46,16 @@ const assert = require("node:assert/strict");
       assert.ok(await p.locator("img[src$='avatar.webp']").count());
       assert.equal(await p.locator("img.photo").count(), 0);
       const form = p.locator(".inquiry");
+      assert.ok(
+        await p.evaluate(() =>
+          getComputedStyle(document.body, "::before").backgroundImage.includes(
+            "mark.",
+          ),
+        ),
+      );
+      const direct = await form.getByText("Send message").count();
+      accept = false;
+      calls = 0;
       await form.locator("button[type=submit]").click();
       assert.equal(await form.locator("a").count(), 0);
       await form.locator("[name=name]").fill("Test Visitor");
@@ -29,16 +63,32 @@ const assert = require("node:assert/strict");
       await form.locator("select").selectOption({ label: "Research inquiry" });
       await form.locator("textarea").fill("Research & ML? #1");
       await form.locator("button[type=submit]").click();
-      const link = new URL(await form.locator("a").getAttribute("href"));
-      assert.equal(link.protocol, "mailto:");
+      if (direct) {
+        await form.getByText(/couldn’t confirm/).waitFor();
+        assert.equal(calls, 1);
+        assert.equal(
+          await form.locator("textarea").inputValue(),
+          "Research & ML? #1",
+        );
+        await form.getByText("Copy message").click();
+        assert.ok(
+          await p.evaluate(() => window.saved.includes("Research & ML? #1")),
+        );
+        await form.getByText("open it in Gmail").click();
+      }
+      const link = new URL(await p.evaluate(() => window.compose));
+      assert.equal(link.hostname, "mail.google.com");
       assert.equal(
-        link.searchParams.get("subject"),
+        link.searchParams.get("su"),
         "Research inquiry from Test Visitor",
       );
       assert.ok(link.searchParams.get("body").includes("Research & ML? #1"));
-      assert.ok(
-        link.searchParams.get("body").includes("test+demo@example.org"),
-      );
+      if (direct) {
+        accept = true;
+        await form.locator("button[type=submit]").click();
+        await form.getByText(/accepted for delivery/).waitFor();
+        assert.equal(calls, 2);
+      }
       assert.equal(
         await form
           .locator(".pulse path")
@@ -52,11 +102,12 @@ const assert = require("node:assert/strict");
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
+      if (direct) await form.getByText("Write another message").click();
       await form.locator("textarea").fill("Edited");
       assert.equal(await form.locator("a").count(), 0);
       console.log(
         width,
-        "profile, avatar, validation, draft, animation and editing passed",
+        "profile, avatar, validation, contact flow, watermark, animation and editing passed",
       );
     }
   } finally {

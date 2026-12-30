@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Copy, Mail } from "lucide-react";
+import { Send, Copy, CheckCircle2 } from "lucide-react";
 import { email } from "../lib/projects";
 
 const layers = [[24, 54], [10, 39, 68], [16, 62], [39]];
@@ -14,7 +14,7 @@ function Signal() {
             {layers[i + 1]?.map((next) => (
               <path
                 key={next}
-                d={`M` + (11 + i * 70) + " " + y + " l70 " + (next - y)}
+                d={"M" + (11 + i * 70) + " " + y + " l70 " + (next - y)}
                 pathLength="1"
                 style={{ animationDelay: i * 240 + "ms" }}
               />
@@ -32,134 +32,255 @@ function Signal() {
   );
 }
 
+const direct = process.env.NEXT_PUBLIC_CONTACT_DELIVERY === "formsubmit";
+const topics = [
+  "General question",
+  "Job opportunity",
+  "Project collaboration",
+  "Research inquiry",
+  "Portfolio feedback",
+];
+
+function fields(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const get = (key: string) => String(data.get(key) || "").trim();
+  const name = get("name"),
+    reply = get("email"),
+    topic = get("topic"),
+    message = get("message");
+  return {
+    name,
+    email: reply,
+    topic,
+    message,
+    subject: topic + " from " + name,
+    body: message + "\r\n\r\n" + name + "\r\n" + reply,
+  };
+}
+
 export default function Inquiry() {
-  const [draft, setDraft] = useState<{ subject: string; body: string } | null>(
-    null,
-  );
+  const [state, setState] = useState<
+    "idle" | "sending" | "error" | "sent" | "compose"
+  >("idle");
   const [notice, setNotice] = useState("");
-  function prepare(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const field = (key: string) => String(data.get(key) || "").trim();
-    if (!field("name") || !field("message")) {
-      setNotice("Please include your name and a message.");
+  const busy = state === "sending";
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (busy) return;
+    const form = e.currentTarget;
+    const data = fields(form);
+    if (!data.name || !data.message) {
+      setNotice("Enter your name and a message.");
       return;
     }
     setNotice("");
-    setDraft({
-      subject: field("topic") + " from " + field("name"),
-      body:
-        field("message") + "\r\n\r\n" + field("name") + "\r\n" + field("email"),
+    if (!direct) {
+      openGmail(form);
+      return;
+    }
+    setState("sending");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/" + email, {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          topic: data.topic,
+          message: data.message,
+          _subject: "Portfolio inquiry · " + data.topic,
+          _honey: new FormData(form).get("_honey"),
+        }),
+      });
+      const result = await response.json();
+      if (
+        !response.ok ||
+        String(result.success) !== "true" ||
+        /activat|confirm your email/i.test(result.message || "")
+      )
+        throw Error();
+      form.reset();
+      setState("sent");
+    } catch {
+      setState("error");
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  function openGmail(form: HTMLFormElement) {
+    const data = fields(form);
+    const params = new URLSearchParams({
+      view: "cm",
+      fs: "1",
+      to: email,
+      su: data.subject,
+      body: data.body,
     });
+    window.open(
+      "https://mail.google.com/mail/?" + params,
+      "_blank",
+      "noopener,noreferrer",
+    );
+    setState("compose");
   }
   return (
     <form
       className="inquiry"
-      onSubmit={prepare}
+      aria-label="Contact Santosh"
+      method="post"
+      onSubmit={submit}
       onChange={() => {
-        setDraft(null);
+        if (!busy) setState("idle");
         setNotice("");
       }}
-      aria-label="Contact Santosh"
     >
       <div className="inquiryHead">
-        <h3>Get in touch</h3>
-        <div key={draft ? "ready" : "editing"} className={draft ? "pulse" : ""}>
+        <h3>{state === "sent" ? "Thank you!" : "Your message"}</h3>
+        <div
+          key={state}
+          className={
+            busy || state === "sent" || state === "compose" ? "pulse" : ""
+          }
+        >
           <Signal />
         </div>
       </div>
-      <div className="who">
-        <label>
-          Your name
-          <input name="name" autoComplete="name" required maxLength={70} />
-        </label>
-        <label>
-          Email address
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            maxLength={150}
-          />
-        </label>
-      </div>
-      <label>
-        What’s this about?
-        <select name="topic">
-          {[
-            "Job opportunity",
-            "Project collaboration",
-            "Research inquiry",
-            "Portfolio feedback",
-            "General question",
-          ].map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Message
-        <textarea
-          name="message"
-          rows={4}
-          required
-          maxLength={800}
-          placeholder="What would you like to discuss?"
-        />
-      </label>
-      <div aria-live="polite">
-        {draft ? (
-          <>
+      {state === "sent" ? (
+        <div className="receipt" role="status">
+          <CheckCircle2 size={40} />
+          <p>Your message was accepted for delivery to Santosh.</p>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => setState("idle")}
+          >
+            Write another message
+          </button>
+        </div>
+      ) : (
+        <>
+          <fieldset disabled={busy}>
+            <input
+              name="_honey"
+              type="text"
+              hidden
+              tabIndex={-1}
+              autoComplete="off"
+            />
+            <div className="who">
+              <label>
+                Name
+                <input
+                  name="name"
+                  required
+                  autoComplete="name"
+                  placeholder="Your name"
+                  maxLength={70}
+                />
+              </label>
+              <label>
+                Email
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  maxLength={150}
+                />
+              </label>
+            </div>
+            <label>
+              Topic
+              <select name="topic">
+                {topics.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea
+                name="message"
+                rows={4}
+                maxLength={1600}
+                required
+                placeholder="Tell me a little about your idea or question…"
+              />
+            </label>
+          </fieldset>
+          <div>
             <p>
-              Draft ready. Open your email app to review and send it to Santosh.
+              {direct
+                ? "FormSubmit forwards your details to Santosh’s inbox."
+                : "Review and send in Gmail, or copy your message into another email service."}
             </p>
             <div className="draftActions">
-              <a
-                className="primary"
-                href={
-                  "mailto:" +
-                  email +
-                  "?subject=" +
-                  encodeURIComponent(draft.subject) +
-                  "&body=" +
-                  encodeURIComponent(draft.body)
-                }
-              >
-                <Mail size={17} />
-                Open email app
-              </a>
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(
-                      draft.subject + "\n\n" + draft.body,
-                    );
-                    setNotice("Copied. Paste into an email to " + email + ".");
-                  } catch {
-                    setNotice("Select the message above and copy it manually.");
-                  }
-                }}
-              >
-                <Copy size={16} />
-                Copy draft
+              <button type="submit" className="primary" disabled={busy}>
+                {busy
+                  ? "Sending…"
+                  : direct
+                    ? "Send message"
+                    : "Continue to Gmail"}
+                <Send size={17} />
               </button>
+              {!busy && (
+                <button
+                  type="button"
+                  onClick={async (e) => {
+                    const data = fields(e.currentTarget.form!);
+                    if (!data.message) {
+                      setNotice("Enter a message to copy.");
+                      return;
+                    }
+                    try {
+                      await navigator.clipboard.writeText(
+                        data.subject + "\n\n" + data.body,
+                      );
+                      setNotice(
+                        "Copied. Paste into an email to " + email + ".",
+                      );
+                    } catch {
+                      setNotice("Select the text above to copy manually.");
+                    }
+                  }}
+                >
+                  <Copy size={16} />
+                  Copy message
+                </button>
+              )}
             </div>
-          </>
-        ) : (
-          <>
-            <p>
-              Your details stay on this page until you open or copy your draft.
-              Send it from your email app.
-            </p>
-            <button type="submit" className="primary">
-              Prepare email <ArrowRight size={18} />
-            </button>
-          </>
-        )}
-        {notice && <p>{notice}</p>}
-      </div>
+            <div role="status">
+              {state === "error" && (
+                <p>
+                  We couldn’t confirm delivery. Your message is still here. Try
+                  again or{" "}
+                  <button
+                    type="button"
+                    onClick={(e) => openGmail(e.currentTarget.form!)}
+                  >
+                    open it in Gmail
+                  </button>
+                  .
+                </p>
+              )}
+              {state === "compose" && (
+                <p>
+                  Finish sending in Gmail. If it didn’t open, copy your message
+                  and email {email}.
+                </p>
+              )}
+              {notice && <p>{notice}</p>}
+            </div>
+          </div>
+        </>
+      )}
     </form>
   );
 }

@@ -49,6 +49,12 @@ If the browser cannot connect, check `http://127.0.0.1:3100/` and confirm the pr
 | SRD | Ask what SRD means, try a project follow-up, listen, stop and clear the chat. |
 | Studio and Lab | Open a linked system directly, select its stages, and change an experiment input. |
 
+### Contact delivery
+
+The Pages build sets `NEXT_PUBLIC_CONTACT_DELIVERY=formsubmit`. Local builds default to Gmail compose so development does not send real email. Set that variable before building to exercise the deployed flow. The contact test intercepts FormSubmit requests and simulates both rejection and acceptance. It also checks the SK watermark and the copy and Gmail fallbacks.
+
+If the recipient in [projects.ts](../lib/projects.ts) changes, the new inbox owner must click **Activate Form** in the email from FormSubmit. Check the spam folder. An accepted request confirms receipt by the service. Verify inbox delivery separately with an authorized test.
+
 ## Step 4. Check what becomes public
 
 ```powershell

@@ -4,8 +4,14 @@ import { intro, email, github } from "../lib/projects";
 import Welcome from "../components/Welcome";
 import Tools, { toolkit } from "../components/Tools";
 import Inquiry from "../components/Inquiry";
-import Social, { linkedin } from "../components/Social";
-import { ArrowUpRight, ArrowDown, ArrowRight, UserRound } from "lucide-react";
+import { linkedin } from "../components/Social";
+import {
+  Mail,
+  ArrowUpRight,
+  ArrowDown,
+  ArrowRight,
+  UserRound,
+} from "lucide-react";
 import Gallery from "../components/Gallery";
 export default function Home() {
   return (
@@ -142,17 +148,21 @@ export default function Home() {
           <div className="reach">
             <div>
               <div className="eyebrow">03 / Contact</div>
-              <h2>Let’s talk.</h2>
+              <h2>
+                Let’s <em>talk.</em>
+              </h2>
               <p>
-                Have a role in mind, a research question or an idea for a
-                project? Tell me what you’re working on and how I can help.
+                Hiring for an AI role, exploring a research idea or curious
+                about my work? I’d love to hear from you.
               </p>
-              <div className="actions">
-                <a className="secondary" href={linkedin}>
-                  Connect on LinkedIn <ArrowUpRight />
+              <div className="reachLinks">
+                <a href={"mailto:" + email}>
+                  <Mail size={19} />
+                  {email}
                 </a>
-                <a href={"mailto:" + email}>{email}</a>
-                <Social />
+                <a href={linkedin}>
+                  Connect on LinkedIn <ArrowUpRight size={18} />
+                </a>
               </div>
             </div>
             <Inquiry />

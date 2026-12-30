@@ -35,7 +35,7 @@ Use **Ctrl K**, **Cmd K** or the compass to find sections, change the theme, cho
 
 ### Contact
 
-[Send an inquiry](https://santoshpaital.github.io/AIML-Portfolio/#contact) about a role, collaboration, research or another question. Enter your details and select **Prepare email**. The neural animation indicates that the draft is ready. Open your email app to review and send, or copy the draft into webmail. This form does not save submissions on a server.
+[Send an inquiry](https://santoshpaital.github.io/AIML-Portfolio/#contact) about a role, collaboration, research or another question. Select **Send message** to submit your name, email, topic and message through [FormSubmit](https://formsubmit.co/). The live site shows confirmation when the service accepts the request. If delivery cannot be confirmed, your text remains available to retry, copy or open in Gmail.
 
 ### Ask SRD
 

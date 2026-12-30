@@ -783,6 +783,33 @@ section[id] {
     font-size: 45px;
   }
 }
+body {
+  isolation: isolate;
+}
+body::before,
+#contact::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../public/mark.svg") 23% 64% / clamp(220px, 36vw, 650px) auto
+    no-repeat;
+  opacity: 0.048;
+}
+.night body::before,
+.night #contact::after {
+  opacity: 0.085;
+}
+#contact {
+  position: relative;
+  isolation: isolate;
+}
+#contact::after {
+  position: absolute;
+  background-position: 5% 80%;
+  background-size: min(32vw, 400px);
+}
 .reach {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -792,14 +819,31 @@ section[id] {
 .reach > * {
   min-width: 0;
 }
-.reach .actions {
-  align-items: flex-start;
-  flex-direction: column;
+.reach h2 {
+  margin: 20px 0;
 }
-.reach .actions a[href^="mailto"] {
+.reachLinks {
+  display: grid;
+  margin-top: 32px;
+  gap: 15px;
+  justify-items: start;
+}
+.reachLinks a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
   color: var(--brand);
   overflow-wrap: anywhere;
-  font-weight: 700;
+  max-width: 100%;
+  padding: 4px 0;
+}
+.reachLinks a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.reachLinks svg {
+  flex: none;
 }
 .inquiry {
   padding: clamp(18px, 3vw, 38px);
@@ -810,6 +854,34 @@ section[id] {
   display: grid;
   gap: 18px;
   color: var(--ink);
+}
+.inquiry fieldset {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.inquiry .primary {
+  justify-content: center;
+}
+.inquiry :disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+.inquiry [role="status"] p {
+  margin: 16px 0 0;
+}
+.inquiry [role="status"] button {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.inquiry .receipt {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  color: var(--brand);
 }
 .inquiryHead,
 .draftActions {
@@ -912,17 +984,13 @@ section[id] {
   justify-content: flex-start;
   gap: 18px;
 }
-.draftActions button {
+.draftActions button:not(.primary) {
   padding: 10px 0;
   color: var(--brand);
 }
 @media (max-width: 880px) {
   .reach {
     grid-template-columns: 1fr;
-  }
-  .reach .actions {
-    flex-direction: row;
-    align-items: center;
   }
 }
 @media (max-width: 560px) {
@@ -931,10 +999,6 @@ section[id] {
   }
   .inquiryHead h3 {
     font-size: 21px;
-  }
-  .reach .actions {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 @media (prefers-reduced-motion: reduce) {
