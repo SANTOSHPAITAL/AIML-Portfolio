@@ -59,6 +59,84 @@ SRD combines topic matching, a small intent classifier and ranked retrieval over
 
 The medical projects describe research and academic evaluations. Their reported metrics do not establish clinical performance.
 
+## How the portfolio works
+
+[Architecture](#architecture) · [Visitor flow](#visitor-flow) · [Deployment pipeline](#deployment-pipeline)
+
+### Architecture
+
+Next.js turns the portfolio data and page components into static files at build time. GitHub Pages serves those files. The browser handles project selection, interactive experiments and SRD conversations.
+
+```mermaid
+flowchart TB
+    subgraph Build["Build time"]
+        Data["Project records, papers and profile"] --> Next["Next.js App Router"]
+        Views["React pages and styles"] --> Next
+        Next --> Export["Static export · out/"]
+        Assets["Illustrations, logos and résumé"] --> Export
+    end
+    Export --> Pages["GitHub Pages"]
+    Pages --> UI
+    subgraph Client["Visitor's browser"]
+        UI["Interactive portfolio"] --> Gallery["Gallery and case studies"]
+        UI --> Demos["AI Lab and Studio"]
+        UI --> SRD["Ask SRD"]
+        SRD --> Knowledge["Local intent classifier and portfolio notes"]
+        SRD --> History["Session history"]
+        SRD --> Speech["Optional speech synthesis"]
+    end
+```
+
+Follow the code from [project data](lib/projects.ts) through the [gallery](components/Gallery.tsx) to the [project page](app/projects/%5Bslug%5D/page.tsx). The [architecture guide](docs/PORTFOLIO_BLUEPRINT.md) covers every route and browser storage key.
+
+### Visitor flow
+
+A visitor can browse the work directly or ask SRD for a starting point. On a project page, SRD can use the current project as context for the first question.
+
+```mermaid
+flowchart TD
+    Start["Open the portfolio"] --> Choice{"What interests you?"}
+    Choice -->|Experience| Profile["Profile or recruiter view"]
+    Profile --> CV["Read credentials or download résumé"]
+    Choice -->|Projects| Select["Filter and preview projects"]
+    Select --> Case["Read a case study"]
+    Case --> Evidence["Open available code, demo or publication"]
+    Choice -->|Questions| Ask["Ask SRD"]
+    Case --> Ask
+    Ask --> Match{"Can SRD identify the topic?"}
+    Match -->|Yes| Answer["Show relevant facts and available links"]
+    Match -->|Unclear| Clarify["Suggest a topic or offer contact details"]
+    Clarify -->|Refine question| Ask
+    Answer -->|Follow up| Ask
+    Answer -->|Explore a project| Case
+    Answer -->|Listen| Voice["Play the answer aloud"]
+```
+
+For example, ask **What is CordonPlane?** and then **How does it manage budgets?** The [chat logic](lib/chat.ts) carries the project topic into the second question. Broader questions can use [ranked portfolio notes](lib/answers.ts).
+
+### Deployment pipeline
+
+The [Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` or a manual dispatch. The build job produces a static artifact. Only the deployment job has permission to publish it.
+
+```mermaid
+flowchart LR
+    Trigger["Push to main or manual run"] --> Build
+    subgraph Build["Build job"]
+        direction TB
+        Checkout["Check out source"] --> Node["Set up Node.js 22"]
+        Node --> Install["npm ci"]
+        Install --> Compile["npm run build"]
+        Compile --> Upload["Upload out/ as a Pages artifact"]
+    end
+    Build --> Deploy["Deploy to GitHub Pages"]
+    Deploy --> Live["Live portfolio"]
+```
+
+The workflow sets `NEXT_PUBLIC_BASE_PATH` to `/AIML-Portfolio`. The [URL helper](lib/sitePath.ts) keeps navigation and assets under that path. A failed build stops deployment. Browser and narration checks run locally before release.
+
+[View deployment runs](https://github.com/SANTOSHPAITAL/AIML-Portfolio/actions/workflows/pages.yml) · [Open the live site](https://santoshpaital.github.io/AIML-Portfolio/)
+
+
 ## Build and test
 
 Stop the development server with **Ctrl C**. The preview command uses Python 3. Browser tests use an installed Microsoft Edge.
