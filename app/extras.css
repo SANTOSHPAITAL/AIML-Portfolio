@@ -755,18 +755,15 @@ section[id] {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.motto::before {
+.motto > span::before {
   content: "“";
+  display: inline;
   font:
-    bold 50px/1 Georgia,
+    bold 1.65em/0 Georgia,
     serif;
-  height: 30px;
-  width: 150px;
+  vertical-align: -0.16em;
+  margin-right: 0.09em;
   color: var(--brand);
-  background:
-    linear-gradient(var(--border), var(--border)) left 16px / 50px 1px no-repeat,
-    linear-gradient(var(--border), var(--border)) right 16px / 50px 1px
-      no-repeat;
 }
 .motto em {
   white-space: nowrap;
@@ -1153,7 +1150,7 @@ body::before,
   place-items: center;
   min-width: 0;
   flex: 1;
-  height: 50px;
+  height: 44px;
 }
 .issuerLogo {
   display: block;
@@ -1161,6 +1158,10 @@ body::before,
   width: var(--logo-width, 92px);
   height: 24px;
   max-width: 84%;
+}
+.issuerRow .issuerLogo {
+  width: calc(var(--logo-width, 92px) * 0.76);
+  height: 18px;
 }
 .issuerLogo[data-issuer="IBM"] {
   --logo-width: 49px;

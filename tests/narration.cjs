@@ -29,6 +29,24 @@ const assert = require("node:assert/strict");
     const url = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3100";
     await page.goto(url, { waitUntil: "networkidle" });
     await page.getByLabel("Explore and settings").click();
+    const accents = page.getByRole("group", { name: "English accent" });
+    assert.equal(
+      await accents
+        .getByRole("button", { name: "US", exact: true })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.keyboard.press("Escape");
+    await page.locator(".voice").first().click();
+    await page.waitForFunction(() => events.length > 0);
+    assert.equal(await page.evaluate(() => events[0].lang), "en-US");
+    console.log("US English started by default");
+    await page.locator(".voice").first().click();
+    await page.evaluate(() => {
+      window.events = [];
+    });
+    await page.getByLabel("Explore and settings").click();
+    await accents.getByRole("button", { name: "India", exact: true }).click();
     const selected = page.getByRole("button", { name: "Microsoft Ravi" });
     await selected.waitFor();
     assert.equal(await selected.getAttribute("aria-pressed"), "true");

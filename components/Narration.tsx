@@ -11,7 +11,7 @@ type Accent = keyof typeof accents;
 const accentKey = "portfolio.englishAccent";
 function accent(): Accent {
   const value = localStorage.getItem(accentKey);
-  return value === "en-US" || value === "en-GB" ? value : "en-IN";
+  return value === "en-IN" || value === "en-GB" ? value : "en-US";
 }
 function voiceKey(lang: Accent) {
   return lang === "en-IN"
@@ -37,7 +37,7 @@ function preferred(list: SpeechSynthesisVoice[], lang: Accent) {
 let stopActive: (() => void) | undefined;
 export function SpeechSettings() {
   const [list, setList] = useState<SpeechSynthesisVoice[]>([]);
-  const [lang, setLang] = useState<Accent>("en-IN");
+  const [lang, setLang] = useState<Accent>("en-US");
   const [selected, choose] = useState("");
   useEffect(() => {
     const refresh = () => {
